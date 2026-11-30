@@ -1,0 +1,21 @@
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import ".loqui/hk/gate.pkl"
+import ".loqui/hk/zig.pkl"
+
+local zigGlob = List("**/*.zig", "build.zig.zon")
+
+hooks = gate.standard(
+  new Mapping<String, Step> { ...zig.fast },
+  new Mapping<String, Step> {
+    ...zig.heavy
+    ["zig-test-release-safe"] {
+      glob = zigGlob
+      check = "zig build test -Doptimize=ReleaseSafe"
+    }
+    ["scrut"] {
+      glob = List("**/*.zig", "build.zig.zon", "tests/scrut/**", "rules/fas/**")
+      check = "mise run test --integration"
+    }
+  },
+  new Mapping<String, Step> { ...zig.fixers }
+)

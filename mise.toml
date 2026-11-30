@@ -47,3 +47,6 @@ for tree in $usage_path; do
     "du -s $tree" "$moira -s $tree" "$moira -S -s $tree" "$moira -C -s $tree"
 done
 '''
+
+[tasks.loqui]
+file = "git::https://github.com/srnnkls/loqui.git//bin/loqui?ref=main"
