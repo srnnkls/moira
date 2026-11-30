@@ -150,10 +150,12 @@ the file's extents. `mise run bench <dir>...` times the same commands on your ow
 
 ## Development
 
-`mise run test` runs every suite; any combination of `--fmt`, `--unit` and `--integration`
-selects some:
-
 ```sh
-mise run test
-mise run test --unit --integration
+mise install                        # tools, and git hooks through hk
+mise run loqui:check                # every check: fmt, analysis, unit tests, scrut suites
+mise run test --unit --integration  # selected suites; all of them without flags
 ```
+
+`hk.pkl` holds the checks, on top of the [loqui](https://github.com/srnnkls/loqui) Zig
+blueprint. A commit runs the fast ones, a push runs all of them, and CI runs
+`mise run loqui:check` on macOS.

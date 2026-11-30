@@ -1,4 +1,5 @@
 const std = @import("std");
+const loqui = @import(".loqui/zig/check.zig");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
@@ -9,6 +10,7 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
+    loqui.addChecks(b, moira);
 
     const options = b.addOptions();
     options.addOption([]const u8, "version", @import("build.zig.zon").version);

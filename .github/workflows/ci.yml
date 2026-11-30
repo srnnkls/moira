@@ -14,23 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  unit:
+  gate:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
-        with:
-          install: true
-          install_args: zig
-          cache: true
-      - run: mise run test --fmt --unit
-
-  integration:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
-        with:
-          install: true
-          cache: true
-      - run: mise run test --integration
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+      - run: mise run loqui:check
