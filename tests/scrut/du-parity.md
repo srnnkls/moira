@@ -1,13 +1,34 @@
+---
+shell: tests/scrut/fixture
+---
+
 # du(1) parity
 
 Without its own metric flags, moira must print what the macOS `du` prints for the same flags.
-Each case runs both over a fixture tree built in scrut's per-document tempdir and expects
-an empty diff.
+Each case runs both over the same tree and expects an empty diff, with moira's name in its
+messages read as du's.
 
 ## Setup
 
 ```scrut
-$ source "$TESTDIR"/_setup.sh && make_tree
+$ du_parity() {
+>   du "$@" >expected.out 2>&1
+>   moira "$@" 2>&1 | sed 's/^moira:/du:/' >actual.out
+>   diff expected.out actual.out
+> }
+```
+
+The tree holds files of distinct sizes at several depths, a hard link, a symlink and an
+empty directory.
+
+```scrut
+$ fill() { mkdir -p "$(dirname "$1")" && head -c "$2" /dev/zero | tr '\0' m >"$1"; }
+```
+
+```scrut
+$ fill tree/small 100 && fill tree/sub/mid 1500000 && fill tree/big 3145728 &&
+> ln tree/big tree/big.link && fill tree/obj.o 5000 && ln -s small tree/link &&
+> fill tree/deep/a/b/c/file 20000 && mkdir tree/empty && sync
 ```
 
 ## Hierarchy and depth

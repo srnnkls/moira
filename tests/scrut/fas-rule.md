@@ -1,3 +1,7 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Agent hint
 
 `rules/fas/du.cue` tells agents that run `du` what it misses on APFS and which moira
@@ -5,8 +9,17 @@ flags answer it. Each case evaluates a PreToolUse payload against the rule alone
 
 ## Setup
 
+`fas_hint` wraps a command in the payload Claude Code sends before a Bash call and prints
+the context the rule adds, or `no hint`.
+
 ```scrut
-$ source "$TESTDIR"/_setup.sh
+$ fas_hint() {
+>   jq -nc --arg command "$1" '{
+>     session_id: "scrut", transcript_path: "/dev/null", cwd: "/tmp",
+>     hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: {command: $command}
+>   }' | fas eval --config "$TESTDIR/../../rules/fas" |
+>     jq -r '.hookSpecificOutput.additionalContext // "no hint"'
+> }
 ```
 
 ## Fires on du
