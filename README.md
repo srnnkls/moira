@@ -150,10 +150,14 @@ the file's extents. `mise run bench <dir>...` times the same commands on your ow
 
 ## Development
 
-`mise run test` runs every suite; any combination of `--fmt`, `--unit` and `--integration`
-selects some:
-
 ```sh
-mise run test
-mise run test --unit --integration
+mise install          # tools, and git hooks through hk
+mise run test         # every suite
+mise run test:zig     # unit tests in Debug and ReleaseSafe
+mise run test:scrut   # scrut suites against the ReleaseSafe binary
+hk check --all        # the gate: formatting, workflows, tool lock, every suite
 ```
+
+The gate, CI and the scrut suites' shell come from the [loqui](https://github.com/srnnkls/loqui)
+packages `gens.ncl` merges; `gens sync` writes them. A commit runs the fast checks, and CI
+runs `hk check --all` on macOS.
