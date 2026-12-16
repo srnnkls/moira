@@ -1,3 +1,7 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Metrics beyond du(1)
 
 Shares, exclusive space and pinned space over clones with known physical usage: a full
@@ -7,7 +11,26 @@ rewritten. Fixtures are new, so no snapshot holds them and pinned stays 0.
 ## Setup
 
 ```scrut
-$ source "$TESTDIR"/_setup.sh && make_tree && make_clones
+$ fill() { mkdir -p "$(dirname "$1")" && head -c "$2" /dev/zero | tr '\0' m >"$1"; }
+```
+
+The tree holds files of distinct sizes at several depths, a hard link, a symlink and an
+empty directory.
+
+```scrut
+$ fill tree/small 100 && fill tree/sub/mid 1500000 && fill tree/big 3145728 &&
+> ln tree/big tree/big.link && fill tree/obj.o 5000 && ln -s small tree/link &&
+> fill tree/deep/a/b/c/file 20000 && mkdir tree/empty && sync
+```
+
+Each pair starts as a 1 MiB file and its APFS clone; the partial pair then rewrites the first
+256 KiB of its clone.
+
+```scrut
+$ fill clones/full/a 1048576 && cp -c clones/full/a clones/full/b &&
+> fill clones/partial/a 1048576 && cp -c clones/partial/a clones/partial/b &&
+> head -c 262144 /dev/zero | tr '\0' r | dd of=clones/partial/b bs=262144 conv=notrunc 2>/dev/null &&
+> sync
 ```
 
 ## Clone pairs
@@ -85,12 +108,12 @@ On a terminal, a run that met shared blocks names the flags that account for the
 to pipes and files stays exactly what du(1) prints.
 
 ```scrut
-$ on_terminal moira -sk clones | tail -1
+$ script -q /dev/null moira -sk clones | tr -d '\r' | tail -1
 moira: 1.8M of 4.0M is shared through clones or hard links; -S shows each entry's share, -C every metric
 ```
 
 ```scrut
-$ on_terminal moira -sk tree/sub | wc -l | tr -d ' '
+$ script -q /dev/null moira -sk tree/sub | tr -d '\r' | wc -l | tr -d ' '
 1
 ```
 
