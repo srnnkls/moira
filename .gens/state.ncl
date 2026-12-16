@@ -78,7 +78,7 @@
       "permissions.contents",
     ],
   },
-  LICENSE = {
+  LICENSE-APACHE = {
     registries = {
       license = {
         registry = "loqui",
@@ -86,9 +86,23 @@
       },
     },
     text = {
-      hash = "5d9d6b392b2493b3c17daed6dffe3720c513d1e78dc25fe1a2dba3078c153e91",
+      hash = "827fc60bc7d35a2052b4e6a31fee65cbf674e9bdf6378198bb8f91f597f44d0a",
       seeded = true,
-      origin = "license/license.outputs.LICENSE",
+      origin = "license/license.outputs.LICENSE-APACHE",
+      source = 'registry,
+    },
+  },
+  LICENSE-MIT = {
+    registries = {
+      license = {
+        registry = "loqui",
+        commit = "4b1c720cfb9a9ebf58bd014e63900822a3ff6cb9",
+      },
+    },
+    text = {
+      hash = "131dc8c379491f0c8dfa0dfdab1a11c663f18cd3128a387390411ef82305f529",
+      seeded = true,
+      origin = "license/license.outputs.LICENSE-MIT",
       source = 'registry,
     },
   },

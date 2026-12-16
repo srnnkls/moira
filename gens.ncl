@@ -8,7 +8,7 @@ let loqui = import loqui in
 }
 & loqui.common
 & {
-  license.terms = 'Proprietary { holder = "Sören Nikolaus", year = "2026" },
+  license.terms = 'MitOrApache2 { holder = "Sören Nikolaus", year = "2026" },
 }
 & loqui.ci
 & { github-actions.workflow.jobs.gate.strategy.matrix.os = ["macos-latest"] }
