@@ -1,36 +1,30 @@
 name: ci
-
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+    branches:
+      - main
+  pull_request: null
 permissions:
   contents: read
-
 concurrency:
-  group: ci-${{ github.ref }}
+  group: "ci-${{ github.ref }}"
   cancel-in-progress: true
-
 jobs:
-  unit:
-    runs-on: macos-latest
+  gate:
+    env:
+      MISE_LOCKED: "1"
+      MISE_LOCKED_SCOPES: project
+    runs-on: "${{ matrix.os }}"
     steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          install: true
-          install_args: zig
-          cache: true
-      - run: mise run test --fmt --unit
-
-  integration:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: jdx/mise-action@v2
-        with:
-          install: true
-          cache: true
-      - run: mise run test --integration
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - run: "mise run loqui:gens"
+      - run: "hk check --all"
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+    timeout-minutes: 30
