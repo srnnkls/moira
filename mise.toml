@@ -4,9 +4,9 @@ zig = "0.16.0"
 "github:srnnkls/fas" = "0.1.0-alpha.15"
 hyperfine = "1.20.0"
 hk = "2.14.0"
-jactionlint = "2.7.1"
 shellcheck = "0.11.0"
 uv = "0.13.9"
+arbitre = "3.1.0"
 
 [tasks.build]
 run = "zig build -Doptimize=ReleaseSafe"
@@ -35,14 +35,6 @@ for tree in $usage_path; do
   hyperfine -N --warmup 2 --runs 8 \
     "du -s $tree" "$moira -s $tree" "$moira -S -s $tree" "$moira -C -s $tree"
 done
-'''
-
-[tasks."loqui:gens"]
-description = "Install gens globally at the release gens.lock pins for the gens registry"
-run = '''
-version=$(sed -n '/^ *gens = {$/,/^ *},$/s/^ *tag = "v\([^"]*\)".*/\1/p' gens.lock)
-test -n "$version" || { echo 'loqui:gens: gens.lock pins no tag for the gens registry' >&2; exit 1; }
-MISE_LOCKED=0 mise use -g "github:srnnkls/gens@$version"
 '''
 
 [tasks.test]

@@ -18,7 +18,7 @@ let loqui = import loqui in
     description = "Run the Zig build's tests in Debug and ReleaseSafe",
     run = ["zig build test", "zig build test -Doptimize=ReleaseSafe"],
   },
-  hk.layers.moira.heavy.scrut = {
+  hk.hooks.check.steps.scrut = {
     glob = ["**/*.zig", "build.zig.zon", "tests/scrut/**", "rules/fas/**"],
     check = "mise run test:scrut",
   },
