@@ -35,21 +35,21 @@ url = "https://github.com/facebookincubator/scrut/releases/download/v0.4.3/scrut
 url_api = "https://api.github.com/repos/facebookincubator/scrut/releases/assets/347120286"
 
 [[tools."github:srnnkls/fas"]]
-version = "0.1.0-alpha.15"
+version = "0.1.0-alpha.17"
 backend = "github:srnnkls/fas"
-specifiers = ["0.1.0-alpha.15"]
+specifiers = ["0.1.0-alpha.17"]
 
 [tools."github:srnnkls/fas"."platforms.linux-x64"]
-checksum = "sha256:9f767cf6956395fdecdf5bddef613392412f4ccb5188c4e70c8ce7dc84ea0051"
+checksum = "sha256:40334f82a07312b43e957112abf0d45141e536bfc4f0ef1349a9e796c8cda26a"
 checksum_source = "mise-versions"
-url = "https://github.com/srnnkls/fas/releases/download/v0.1.0-alpha.15/fas_0.1.0-alpha.15_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/srnnkls/fas/releases/assets/647352079"
+url = "https://github.com/srnnkls/fas/releases/download/v0.1.0-alpha.17/fas_0.1.0-alpha.17_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/srnnkls/fas/releases/assets/960772945"
 
 [tools."github:srnnkls/fas"."platforms.macos-arm64"]
-checksum = "sha256:449b9027b3f7db20a315e1911c2af0a46119e5ff336401ee10a71ab395e79c6a"
+checksum = "sha256:497af2fde6c7324e5d3a632ca72d81f3410d3cd110f6e718a201382096548d12"
 checksum_source = "mise-versions"
-url = "https://github.com/srnnkls/fas/releases/download/v0.1.0-alpha.15/fas_0.1.0-alpha.15_macos_arm64.tar.gz"
-url_api = "https://api.github.com/repos/srnnkls/fas/releases/assets/647352080"
+url = "https://github.com/srnnkls/fas/releases/download/v0.1.0-alpha.17/fas_0.1.0-alpha.17_macos_arm64.tar.gz"
+url_api = "https://api.github.com/repos/srnnkls/fas/releases/assets/960772848"
 
 [[tools.hk]]
 version = "2.14.0"
