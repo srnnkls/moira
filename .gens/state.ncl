@@ -1,5 +1,30 @@
 # Written by gens sync: what it wrote into each file, and where each value came from.
 {
+  ".github/arbitre.yaml" = {
+    record = {
+      scheme = 'meros-1,
+      entries = {
+        "self-hosted-runner.labels[=\"mini\"]" = { owned = "0e35b86da19b45127d398a2df0b018e4e8277d948ac61dd23bebc374ce698592" },
+      },
+      containers = [
+        "self-hosted-runner",
+        "self-hosted-runner.labels",
+      ],
+    },
+    origins = {
+      "self-hosted-runner.labels[=\"mini\"]" = "arbitre/arbitre.outputs.\".github/arbitre.yaml\".self-hosted-runner.labels",
+    },
+    registries = {
+      arbitre = {
+        registry = "loqui",
+        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+      },
+    },
+    sources = {
+      "self-hosted-runner.labels[=\"mini\"]" = 'project,
+    },
+    created = true,
+  },
   ".github/workflows/ci.yml" = {
     record = {
       scheme = 'meros-1,
@@ -10,7 +35,7 @@
         "jobs.gate.env.MISE_LOCKED_SCOPES" = { owned = "471cacee86a419f75111098ba664eeb1e7db51b9436a9821c23851df5ed52c15" },
         "jobs.gate.runs-on" = { owned = "143aa7b7add26b5b9dac6a97b3c390d5c93105c52bf6bb961bd28bc38176114a" },
         "jobs.gate.steps" = { owned = "724466a7df98944421a0966f689f7039d6da62bd79a883371ce61ccd63fa57ca" },
-        "jobs.gate.strategy" = { owned = "9be0a2235f863d6b1a68a18de1b4cd955de42d4be1e2b7bcec2896e5461f3203" },
+        "jobs.gate.strategy" = { owned = "d4afae5b67233bafe59776e7a195eb9de1a26e6346c72c3d22696e0184625346" },
         "jobs.gate.timeout-minutes" = { owned = "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4" },
         name = { owned = "ef173e6ef1eadabebf697a84c0c819b54cd6176f87a2d15098eb6316e5d84b12" },
         on = { owned = "8a324c0626f6d862860cca96e075031faea73ddbc51d230f2c6ea2d54088c164" },

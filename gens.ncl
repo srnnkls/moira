@@ -13,7 +13,10 @@ let loqui = import loqui in
   license.terms = 'MitOrApache2 { holder = "Sören Nikolaus", year = "2026" },
 }
 & loqui.ci
-& { github-actions.workflow.jobs.gate.strategy.matrix.os = ["macos-latest"] }
+& {
+  github-actions.workflow.jobs.gate.strategy.matrix.os = ["mini"],
+  arbitre.self-hosted-runner.labels = ["mini"],
+}
 & loqui.zig
 & {
   mise.tasks."test:zig" = {
