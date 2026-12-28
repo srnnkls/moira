@@ -66,18 +66,18 @@ local data = ###"""
         ]
       },
       "zig-fmt": {
-        "check": "zig fmt --check build.zig src",
-        "fix": "zig fmt build.zig src",
+        "check": "zig fmt --check --exclude zig-pkg .",
+        "fix": "zig fmt --exclude zig-pkg .",
         "glob": [
           "**/*.zig",
-          "build.zig.zon"
+          "**/*.zon"
         ]
       },
       "zig-test": {
         "check": "mise run test:zig",
         "glob": [
           "**/*.zig",
-          "build.zig.zon"
+          "**/*.zon"
         ]
       }
     }
@@ -114,10 +114,10 @@ local data = ###"""
         ]
       },
       "zig-fmt": {
-        "fix": "zig fmt build.zig src",
+        "fix": "zig fmt --exclude zig-pkg .",
         "glob": [
           "**/*.zig",
-          "build.zig.zon"
+          "**/*.zon"
         ]
       }
     }
@@ -160,11 +160,11 @@ local data = ###"""
         ]
       },
       "zig-fmt": {
-        "check": "zig fmt --check build.zig src",
-        "fix": "zig fmt build.zig src",
+        "check": "zig fmt --check --exclude zig-pkg .",
+        "fix": "zig fmt --exclude zig-pkg .",
         "glob": [
           "**/*.zig",
-          "build.zig.zon"
+          "**/*.zon"
         ]
       }
     }
