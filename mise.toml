@@ -1,7 +1,7 @@
 [tools]
 zig = "0.16.0"
 "github:facebookincubator/scrut" = "0.4.3"
-"github:srnnkls/fas" = "0.1.0-alpha.15"
+"github:srnnkls/fas" = "0.1.0-alpha.17"
 hyperfine = "1.20.0"
 hk = "2.14.0"
 shellcheck = "0.11.0"
