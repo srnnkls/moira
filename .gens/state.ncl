@@ -19,7 +19,7 @@
     registries = {
       arbitre = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     sources = {
@@ -86,7 +86,7 @@
     registries = {
       github-actions = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     sources = {
@@ -103,7 +103,7 @@
     registries = {
       license = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     text = {
@@ -117,7 +117,7 @@
     registries = {
       license = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     text = {
@@ -131,11 +131,11 @@
     registries = {
       hk = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     text = {
-      hash = "7ab96715e495f7f196a956840f04c332c5ae73ad65083c15a97fcc8577029a5d",
+      hash = "090962490632a96a051432212f032a2900e76a389f6ad3568981c2103e922da1",
       origin = "hk/hk.outputs.\"hk.pkl\"",
       source = 'project,
     },
@@ -188,11 +188,11 @@
     registries = {
       hk = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
       mise = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     sources = {
@@ -204,7 +204,7 @@
     registries = {
       scrut = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     text = {
@@ -217,7 +217,7 @@
     registries = {
       scrut = {
         registry = "loqui",
-        commit = "003becd662f1c7e7a78886002478942f189cfec9",
+        commit = "88d64ced2b630a69dd6de9964663006ed3427694",
       },
     },
     text = {
