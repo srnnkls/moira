@@ -5,6 +5,7 @@
       scheme = 'meros-1,
       entries = {
         "self-hosted-runner.labels[=\"mini\"]" = { owned = "0e35b86da19b45127d398a2df0b018e4e8277d948ac61dd23bebc374ce698592" },
+        "self-hosted-runner.labels[=\"mini-clean\"]" = { owned = "12e88d5667b082f1f5eef5c248cb0bd1d350d3886f651827edf3388b31a27116" },
       },
       containers = [
         "self-hosted-runner",
@@ -13,6 +14,7 @@
     },
     origins = {
       "self-hosted-runner.labels[=\"mini\"]" = "arbitre/arbitre.outputs.\".github/arbitre.yaml\".self-hosted-runner.labels",
+      "self-hosted-runner.labels[=\"mini-clean\"]" = "arbitre/arbitre.outputs.\".github/arbitre.yaml\".self-hosted-runner.labels",
     },
     registries = {
       arbitre = {
@@ -22,6 +24,7 @@
     },
     sources = {
       "self-hosted-runner.labels[=\"mini\"]" = 'project,
+      "self-hosted-runner.labels[=\"mini-clean\"]" = 'project,
     },
     created = true,
   },
