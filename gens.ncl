@@ -15,7 +15,7 @@ let loqui = import loqui in
 & loqui.ci
 & {
   github-actions.workflow.jobs.gate.strategy.matrix.os = ["mini"],
-  arbitre.self-hosted-runner.labels = ["mini"],
+  arbitre.self-hosted-runner.labels = ["mini", "mini-clean"],
 }
 & loqui.zig
 & {
